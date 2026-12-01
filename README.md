@@ -4,7 +4,7 @@ Project website for **PhysQuant: A Study of Quantitative Physical Understanding,
 
 **Authors:** Phu Loc Nguyen, Hao Vo, Ngo Xuan Cuong, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
 
-The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, collection pipeline, benchmark results, and a copyable project citation.
+The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, collection pipeline, a combined eleven-policy benchmark table, grounding ablations, diagnostic plots, partial-completion and failure analyses, and a copyable project citation.
 
 ## Preview locally
 
@@ -51,3 +51,9 @@ git status --short --untracked-files=all
 All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The seven VLA results use 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
 No conference acceptance, publication date, or release availability is asserted. Public paper and dataset links were not present in the supplied content, so their availability is stated explicitly. Update these and the project citation when release details are known.
+
+## Expanded results
+
+The main website table combines the seven original baselines with MolmoAct2, Cosmos Policy, PiRL, and LaWAM from the supplementary evaluation. The best overall result is now MolmoAct2 at 4.22%; the hero count and summary reflect all eleven policies. Overall values preserve the manuscript precision. The GPT-6 Astra direct-policy score remains separately qualified because its rollout count differs.
+
+The grounding ablation includes all four strategies for both π₀.₅ and MolmoAct2, with its separate 100-demonstration / 100-held-out-episode protocol stated explicitly. Additional sections cover scene diversity, tolerance sensitivity, action-layer probes, instruction-token attention, subtask completion, and failure analysis. Original PDF/LaTeX files remain ignored; only optimized figure exports are tracked.
