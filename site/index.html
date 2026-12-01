@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153f39">
+  <meta name="description" content="PhysQuant: a benchmark for quantitative physical understanding, control, and planning in vision-language-action models. 50K demonstrations across nine task families.">
+  <meta property="og:title" content="PhysQuant — Quantitative Physical Understanding">
+  <meta property="og:description" content="From numerical instructions to precise robotic actions. Explore 50K demonstrations, nine task families, and seven VLA baselines.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://uark-aicv.github.io/PhysQuant/">
+  <meta property="og:image" content="https://uark-aicv.github.io/PhysQuant/assets/teaser.webp">
+  <title>PhysQuant | Quantitative Physical Understanding, Control, and Planning</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><nav class="nav container" aria-label="Main navigation">
+  <a class="wordmark" href="#">Phys<span>Quant</span><span class="brand-mark" aria-hidden="true">▦</span></a>
+  <div class="nav-links"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#results">Results</a><a href="#resources">Resources</a></div>
+  <a class="repo-link" href="https://github.com/UARK-AICV/PhysQuant">GitHub</a>
+</nav></header>
+<main id="main">
+<section class="hero container">
+  <p class="eyebrow">A benchmark for quantitatively grounded robotics</p>
+  <h1><span class="hero-name">Phys<span>Quant</span></span><span class="hero-title">A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models</span></h1>
+  <p class="authors"><span>Phu Loc Nguyen<sup>1</sup></span><span>Hao Vo<sup>1</sup></span><span>Ngo Xuan Cuong<sup>1</sup></span><span>Duy Minh Ho Nguyen<sup>2</sup></span><span>Anh Nguyen<sup>3</sup></span><span>Khoa Vo<sup>4</sup></span><span>Ngan Le<sup>1</sup></span></p>
+  <div class="affiliations"><span><sup>1</sup> University of Arkansas, Fayetteville</span><span><sup>2</sup> Universität Stuttgart</span><span><sup>3</sup> University of Liverpool</span><span><sup>4</sup> University of Tennessee, Knoxville</span></div>
+  <div class="hero-actions"><a class="button primary" href="#tasks">Explore the benchmark</a><a class="button" href="https://github.com/UARK-AICV/PhysQuant">Project repository</a></div>
+  <div class="hero-visual"><div class="visual-heading"><span>Understanding. Control. Planning.</span><span>Measured in the physical world.</span></div><a href="assets/teaser.webp" target="_blank" rel="noopener" aria-label="Open the benchmark overview image at full size (new tab)"><img src="assets/teaser.webp" width="2000" height="1065" alt="Nine simulated robotic tasks: selecting objects by measurements, moving them to metric goals, and planning quantitatively constrained sequences." fetchpriority="high"></a></div>
+  <div class="stats" aria-label="Dataset at a glance"><div><strong>50K</strong><span>demonstration trajectories</span></div><div><strong>9</strong><span>task families</span></div><div><strong>175<span class="unit"> h</span></strong><span>robotic manipulation data</span></div><div><strong>7</strong><span>evaluated VLA models</span></div></div>
+</section>
+<section id="overview" class="section container overview"><div><p class="eyebrow">The research question</p><h2>Can a robot turn<br>numbers into actions?</h2></div><div class="overview-text"><p class="lead">“Pick up the block” is only the beginning. What happens when the instruction is “pick up the block that is <em>20 cm long</em>”?</p><p>Quantitative physical understanding connects measurable properties—dimensions, distances, and geometric relationships—to precise robotic actions. PhysQuant studies this capability through a large-scale dataset and benchmark spanning spatial understanding, spatial control, and long-horizon planning.</p><p>An autonomous collection pipeline combines parametric objects, controlled domain randomization, and collision-aware motion planning. Evaluations reveal substantial limitations in current vision-language-action models, while explicit 3D spatial and physical information improves task success.</p><a class="text-link" href="#results">See the benchmark findings</a></div></section>
+<section id="tasks" class="section task-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Inside the benchmark</p><h2>Nine families. Three capabilities.</h2></div><p>From identifying a measured object to coordinating a sequence of precise manipulations.</p></div>
+  <div class="task-toolbar"><div class="filters" role="group" aria-label="Filter by capability"><button type="button" class="active" data-category="understanding" aria-pressed="true">Spatial Understanding</button><button type="button" data-category="control" aria-pressed="false">Spatial Control</button><button type="button" data-category="planning" aria-pressed="false">Long-Horizon Planning</button></div><label class="view-label">Observation <select id="observation"><option value="top">Top camera</option><option value="wrist">Wrist camera</option><option value="pointcloud">Point cloud</option></select></label></div>
+  <p id="task-description" class="task-description" aria-live="polite">Identify objects by physical measurements, metric relationships, and numerical constraints.</p>
+  <div id="task-grid" class="task-grid"></div>
+  <noscript><p>The overview image above shows all nine task families. Enable JavaScript to explore individual camera views.</p></noscript>
+  <p class="small-note">Representative observations from the dataset. Example instructions describe each task family; they are not annotations of the displayed frame.</p>
+</div></section>
+<section id="pipeline" class="section container"><div class="section-heading"><div><p class="eyebrow">Dataset construction</p><h2>Designed for measurable variation.</h2></div><p>Autonomous expert demonstrations in Isaac Sim and Isaac Lab, using a Franka Panda robot.</p></div>
+  <div class="pipeline-steps"><article><span class="step-label">Construct</span><h3>Parametric tasks &amp; assets</h3><p>Vary dimensions, target values, and distractors to separate quantitative grounding from object recognition.</p></article><article><span class="step-label">Diversify</span><h3>Controlled randomization</h3><p>Vary scenes, camera poses, lighting, object arrangements, and robot states across 76 room backgrounds.</p></article><article><span class="step-label">Collect</span><h3>Collision-aware trajectories</h3><p>Generate expert motions with cuRobo and record successful multi-view observations, robot states, and actions.</p></article></div>
+  <figure class="paper-figure"><a href="assets/pipeline.webp" target="_blank" rel="noopener" aria-label="Open the collection pipeline image at full size (new tab)"><img src="assets/pipeline.webp" width="2000" height="1030" loading="lazy" alt="Data collection pipeline from environment construction and randomization to scene initialization, target selection, grasp generation, cuRobo motion planning, and recorded demonstrations."></a><figcaption>Structured 3D scene graphs add object dimensions, positions, mass, and metric relationships to the recorded demonstrations. Select the image to inspect the full pipeline.</figcaption></figure>
+</section>
+<section id="results" class="section results-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Benchmark results</p><h2>A small number.<br>A substantial challenge.</h2></div><p>Success requires completing the entire task while satisfying every quantitative constraint.</p></div>
+<div class="finding"><div class="finding-number">3.6<span>%</span></div><div><h3>The strongest evaluated VLA’s overall success rate.</h3><p>SpatialVLA leads the seven VLA baselines. Geometry-specialized models show gains, but precise manipulation and multi-step planning remain difficult.</p></div></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="VLA success rates; scroll horizontally on small screens"><table><caption>Task success rate (%) · 50 held-out evaluation episodes per task · overall is the macro-average across nine families</caption><thead><tr><th scope="col">Task family</th><th scope="col">π<sub>0.5</sub></th><th scope="col">GR00T N1.7</th><th scope="col">OpenVLA</th><th scope="col">GAM</th><th scope="col" class="highlight">SpatialVLA</th><th scope="col">Spatial Forcing</th><th scope="col">FALCON</th></tr></thead><tbody>
+<tr class="table-group"><th colspan="8" scope="rowgroup">Spatial Understanding</th></tr>
+<tr><th scope="row">Object Understanding</th><td>4.0</td><td>0.0</td><td>2.0</td><td>6.0</td><td class="highlight">8.0</td><td>4.0</td><td>4.0</td></tr>
+<tr><th scope="row">Relational Understanding</th><td>2.0</td><td>0.0</td><td>2.0</td><td>4.0</td><td class="highlight">4.0</td><td>0.0</td><td>2.0</td></tr>
+<tr><th scope="row">Quantitative Constraint Grounding</th><td>0.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td class="highlight">2.0</td><td>2.0</td><td>2.0</td></tr>
+<tr class="table-group"><th colspan="8" scope="rowgroup">Spatial Control</th></tr>
+<tr><th scope="row">Spatial Transformation</th><td>2.0</td><td>0.0</td><td>0.0</td><td>4.0</td><td class="highlight">6.0</td><td>2.0</td><td>0.0</td></tr>
+<tr><th scope="row">Target Placement</th><td>2.0</td><td>0.0</td><td>2.0</td><td>2.0</td><td class="highlight">4.0</td><td>2.0</td><td>2.0</td></tr>
+<tr><th scope="row">Constrained Motion</th><td>0.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td class="highlight">2.0</td><td>0.0</td><td>0.0</td></tr>
+<tr class="table-group"><th colspan="8" scope="rowgroup">Long-Horizon Planning</th></tr>
+<tr><th scope="row">Sequencing and Allocation Planning</th><td>0.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td class="highlight">2.0</td><td>2.0</td><td>0.0</td></tr>
+<tr><th scope="row">Constructive Planning</th><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td class="highlight">2.0</td><td>2.0</td><td>0.0</td></tr>
+<tr><th scope="row">Feedback-Driven Planning</th><td>0.0</td><td>0.0</td><td>0.0</td><td>2.0</td><td class="highlight">2.0</td><td>2.0</td><td>0.0</td></tr>
+</tbody><tfoot><tr><th scope="row">Overall average</th><td>1.1</td><td>0.0</td><td>0.7</td><td>2.7</td><td class="highlight">3.6</td><td>1.8</td><td>1.1</td></tr></tfoot></table></div>
+<p class="small-note">Reported results from the supplied manuscript. A separate GPT-6 Astra direct-policy evaluation reports 12.2% overall success with 10 rollouts per task; its smaller evaluation protocol differs from the VLA benchmark above.</p>
+<div class="insights"><article><h3>Diversity tests generalization.</h3><p>Performance drops as scene randomization increases. Reduced variation makes tasks more learnable, but long-horizon planning remains challenging.</p></article><article><h3>Geometry helps ground actions.</h3><p>Adding 3D scene graph text to π<sub>0.5</sub> improves success by 20, 15, and 9 percentage points across understanding, control, and planning.</p></article><article><h3>Precision is only part of the problem.</h3><p>Relaxing numerical tolerances provides limited gains. Failures also involve target selection, manipulation, action ordering, and stagnation.</p></article></div>
+</div></section>
+<section id="resources" class="section container resources"><div><p class="eyebrow">Continue exploring</p><h2>Project resources.</h2><p>Follow the project repository for releases and updates.</p><a class="button primary" href="https://github.com/UARK-AICV/PhysQuant">View GitHub repository</a><div class="release-notes"><p><strong>Paper</strong><span>Public link not yet available</span></p><p><strong>Dataset</strong><span>Public link not yet available</span></p></div></div><div class="citation-panel"><div class="citation-heading"><h3>Project citation</h3><button id="copy-citation" type="button">Copy BibTeX</button></div><pre><code id="citation">@misc{nguyen_physquant,
+  title = {PhysQuant: A Study of Quantitative
+    Physical Understanding, Control, and Planning
+    in Vision-Language-Action Models},
+  author = {Nguyen, Phu Loc and Vo, Hao and
+    Ngo, Xuan Cuong and Nguyen, Duy Minh Ho and
+    Nguyen, Anh and Vo, Khoa and Le, Ngan},
+  howpublished = {Project website},
+  url = {https://uark-aicv.github.io/PhysQuant/}
+}</code></pre><p id="copy-status" class="small-note" role="status">Project reference; publication details will be added when available.</p></div></section>
+</main>
+<footer class="container footer"><a class="wordmark" href="#">Phys<span>Quant</span></a><p>Quantitative understanding. Precise action.</p><a href="https://github.com/UARK-AICV/PhysQuant">GitHub repository</a></footer>
+</body>
+</html>

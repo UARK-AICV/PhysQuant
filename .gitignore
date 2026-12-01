@@ -1,0 +1,15 @@
+# Private manuscript archive and extracted source
+*.zip
+.local/
+/CVPR_2027___PhysQuant/
+/figs/
+/sec/
+/*.tex
+/*.bib
+/*.bst
+/*.sty
+
+# Local tools and operating-system files
+.DS_Store
+node_modules/
+__pycache__/
