@@ -45,223 +45,212 @@
   <figure class="paper-figure"><a href="assets/pipeline.webp" target="_blank" rel="noopener" aria-label="Open the collection pipeline image at full size (new tab)"><img src="assets/pipeline.webp" width="2000" height="1030" loading="lazy" alt="Data collection pipeline from environment construction and randomization to scene initialization, target selection, grasp generation, cuRobo motion planning, and recorded demonstrations."></a><figcaption>Structured 3D scene graphs add object dimensions, positions, mass, and metric relationships to the recorded demonstrations. Select the image to inspect the full pipeline.</figcaption></figure>
 </section>
 <section id="results" class="section results-section"><div class="container">
-<div class="section-heading"><div><p class="eyebrow">Benchmark results</p><h2>A small number.<br>A substantial challenge.</h2></div><p>Eleven robotic policies from the main paper and supplement, evaluated across all nine task families.</p></div>
-<nav class="results-nav" aria-label="Results sections"><a href="#main-comparison">Main comparison</a><a href="#grounding">Grounding ablation</a><a href="#diagnostics">Diagnostic studies</a><a href="#partial-progress">Partial progress</a><a href="#failure-analysis">Failure analysis</a></nav>
-<div class="finding"><div class="finding-number">4.22<span>%</span></div><div><h3>The highest overall success among the eleven robotic policies.</h3><p>MolmoAct2 leads the combined evaluation, followed by SpatialVLA at 3.6%. The additional policies improve the best overall score, while quantitative long-horizon planning remains a major challenge.</p></div></div>
-<div id="main-comparison" class="result-block">
-<h3>Combined benchmark comparison</h3><p class="result-intro">Success requires completing the entire task while satisfying every quantitative constraint. The four supplementary policies are included directly below the seven original baselines.</p>
-<p class="scroll-hint">Scroll horizontally to compare all task families. Bold values mark the best score in each column, including ties.</p>
-<div class="table-scroll" tabindex="0" role="region" aria-label="Combined benchmark results for eleven policies; scroll horizontally"><table class="benchmark-table"><caption>Success rate (%) · 50 held-out rollouts per task family · full scene randomization · overall is the macro-average across nine task families. Overall values retain the manuscript’s reported precision.</caption>
-<thead><tr><th rowspan="2" scope="col">Policy</th><th colspan="3" scope="colgroup">Spatial Understanding</th><th colspan="3" scope="colgroup">Spatial Control</th><th colspan="3" scope="colgroup">Long-Horizon Planning</th><th rowspan="2" scope="col">Overall</th></tr><tr>
-<th scope="col"><abbr title="Object Understanding">OU</abbr></th><th scope="col"><abbr title="Relational Understanding">RU</abbr></th><th scope="col"><abbr title="Quantitative Constraint Grounding">QCG</abbr></th><th scope="col"><abbr title="Spatial Transformation">ST</abbr></th><th scope="col"><abbr title="Target Placement">TP</abbr></th><th scope="col"><abbr title="Constrained Motion">CM</abbr></th><th scope="col"><abbr title="Sequencing and Allocation Planning">SAP</abbr></th><th scope="col"><abbr title="Constructive Planning">CP</abbr></th><th scope="col"><abbr title="Feedback-Driven Planning">FDP</abbr></th>
-</tr></thead><tbody>
-<tr><th scope="row">π<sub>0.5</sub></th>
+<div class="section-heading"><div><p class="eyebrow">Benchmark results</p><h2>Quantitative actions remain a challenge.</h2></div><p>Eleven robotic policies. Nine task families. Success requires satisfying every quantitative constraint.</p></div>
+<div class="result-summary"><div><strong>4.22<span>%</span></strong><p>Best overall success<br><b>MolmoAct2</b></p></div><div><strong>3.6<span>%</span></strong><p>Next-best overall success<br><b>SpatialVLA</b></p></div><div><strong>≤2<span>%</span></strong><p>Success on each planning family<br><b>Across all eleven policies</b></p></div></div>
+<div class="table-heading"><h3>Task success rate <span>(%)</span></h3><p><span class="best-key" aria-hidden="true"></span> Best per task, including ties</p></div>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Task success rates by policy; scroll horizontally to view all eleven models"><table class="benchmark-table"><caption>50 held-out rollouts per task family · full scene randomization · overall is the macro-average across nine families. Reported decimal precision is preserved.</caption><thead><tr><th scope="col">Task family</th>
+<th scope="col">π<sub>0.5</sub></th>
+<th scope="col">GR00T N1.7</th>
+<th scope="col">OpenVLA</th>
+<th scope="col">GAM</th>
+<th scope="col">SpatialVLA</th>
+<th scope="col">Spatial Forcing</th>
+<th scope="col">FALCON</th>
+<th scope="col">MolmoAct2</th>
+<th scope="col">Cosmos Policy</th>
+<th scope="col">PiRL</th>
+<th scope="col">LaWAM</th>
+</tr></thead>
+<tbody><tr class="table-group"><th colspan="12" scope="rowgroup">Spatial Understanding</th></tr>
+<tr><th scope="row">Object Understanding</th>
 <td>4.0</td>
-<td>2.0</td>
 <td>0.0</td>
 <td>2.0</td>
-<td>2.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">1.1</td></tr>
-<tr><th scope="row">GR00T N1.7</th>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">0.0</td></tr>
-<tr><th scope="row">OpenVLA</th>
-<td>2.0</td>
-<td>2.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>2.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">0.7</td></tr>
-<tr><th scope="row">GAM</th>
 <td>6.0</td>
+<td class="best-score"><strong>8.0</strong></td>
 <td>4.0</td>
-<td>2.0</td>
 <td>4.0</td>
-<td>2.0</td>
-<td>2.0</td>
-<td><strong>2.0</strong></td>
-<td>0.0</td>
-<td><strong>2.0</strong></td>
-<td class="overall-score">2.7</td></tr>
-<tr><th scope="row">SpatialVLA</th>
-<td><strong>8.0</strong></td>
-<td>4.0</td>
-<td>2.0</td>
-<td><strong>6.0</strong></td>
-<td><strong>4.0</strong></td>
-<td>2.0</td>
-<td><strong>2.0</strong></td>
-<td><strong>2.0</strong></td>
-<td><strong>2.0</strong></td>
-<td class="overall-score">3.6</td></tr>
-<tr><th scope="row">Spatial Forcing</th>
-<td>4.0</td>
-<td>0.0</td>
-<td>2.0</td>
-<td>2.0</td>
-<td>2.0</td>
-<td>0.0</td>
-<td><strong>2.0</strong></td>
-<td><strong>2.0</strong></td>
-<td><strong>2.0</strong></td>
-<td class="overall-score">1.8</td></tr>
-<tr><th scope="row">FALCON</th>
+<td class="best-score"><strong>8.0</strong></td>
 <td>4.0</td>
 <td>2.0</td>
 <td>2.0</td>
-<td>0.0</td>
+</tr>
+<tr><th scope="row">Relational Understanding</th>
 <td>2.0</td>
 <td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">1.1</td></tr>
-<tr class="supplement-start"><th scope="row">MolmoAct2<span class="source-label">Supplement</span></th>
-<td><strong>8.0</strong></td>
-<td><strong>8.0</strong></td>
-<td><strong>6.0</strong></td>
-<td><strong>6.0</strong></td>
-<td><strong>4.0</strong></td>
-<td><strong>4.0</strong></td>
-<td><strong>2.0</strong></td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score"><strong>4.22</strong></td></tr>
-<tr><th scope="row">Cosmos Policy<span class="source-label">Supplement</span></th>
+<td>2.0</td>
 <td>4.0</td>
+<td>4.0</td>
+<td>0.0</td>
+<td>2.0</td>
+<td class="best-score"><strong>8.0</strong></td>
+<td>2.0</td>
+<td>0.0</td>
+<td>2.0</td>
+</tr>
+<tr><th scope="row">Quantitative Constraint Grounding</th>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 <td>2.0</td>
 <td>2.0</td>
 <td>2.0</td>
 <td>2.0</td>
+<td class="best-score"><strong>6.0</strong></td>
+<td>2.0</td>
+<td>2.0</td>
+<td>2.0</td>
+</tr>
+</tbody>
+<tbody><tr class="table-group"><th colspan="12" scope="rowgroup">Spatial Control</th></tr>
+<tr><th scope="row">Spatial Transformation</th>
+<td>2.0</td>
 <td>0.0</td>
 <td>0.0</td>
+<td>4.0</td>
+<td class="best-score"><strong>6.0</strong></td>
+<td>2.0</td>
 <td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">1.33</td></tr>
-<tr><th scope="row">PiRL<span class="source-label">Supplement</span></th>
+<td class="best-score"><strong>6.0</strong></td>
+<td>2.0</td>
+<td>2.0</td>
+<td>2.0</td>
+</tr>
+<tr><th scope="row">Target Placement</th>
 <td>2.0</td>
 <td>0.0</td>
 <td>2.0</td>
 <td>2.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>0.0</td>
-<td class="overall-score">0.67</td></tr>
-<tr><th scope="row">LaWAM<span class="source-label">Supplement</span></th>
+<td class="best-score"><strong>4.0</strong></td>
 <td>2.0</td>
 <td>2.0</td>
+<td class="best-score"><strong>4.0</strong></td>
+<td>2.0</td>
+<td>0.0</td>
+<td>2.0</td>
+</tr>
+<tr><th scope="row">Constrained Motion</th>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
 <td>2.0</td>
 <td>2.0</td>
-<td>2.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td class="best-score"><strong>4.0</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+<tbody><tr class="table-group"><th colspan="12" scope="rowgroup">Long-Horizon Planning</th></tr>
+<tr><th scope="row">Sequencing and Allocation Planning</th>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td class="best-score"><strong>2.0</strong></td>
+<td class="best-score"><strong>2.0</strong></td>
+<td class="best-score"><strong>2.0</strong></td>
+<td>0.0</td>
+<td class="best-score"><strong>2.0</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr><th scope="row">Constructive Planning</th>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
 <td>0.0</td>
-<td class="overall-score">1.11</td></tr>
-</tbody></table></div><details class="task-key"><summary>Task abbreviation key</summary><dl>
-<div><dt>OU</dt><dd>Object Understanding</dd></div>
-<div><dt>RU</dt><dd>Relational Understanding</dd></div>
-<div><dt>QCG</dt><dd>Quantitative Constraint Grounding</dd></div>
-<div><dt>ST</dt><dd>Spatial Transformation</dd></div>
-<div><dt>TP</dt><dd>Target Placement</dd></div>
-<div><dt>CM</dt><dd>Constrained Motion</dd></div>
-<div><dt>SAP</dt><dd>Sequencing and Allocation Planning</dd></div>
-<div><dt>CP</dt><dd>Constructive Planning</dd></div>
-<div><dt>FDP</dt><dd>Feedback-Driven Planning</dd></div>
-</dl></details><p class="small-note">Source: main-paper benchmark table and supplementary extended-policy evaluation. GPT-6 Astra is evaluated separately as a direct policy with 10 rollouts per task: 12.2% overall success. Its smaller evaluation protocol differs from the eleven-policy comparison above.</p></div>
+<td class="best-score"><strong>2.0</strong></td>
+<td class="best-score"><strong>2.0</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+<tr><th scope="row">Feedback-Driven Planning</th>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td class="best-score"><strong>2.0</strong></td>
+<td class="best-score"><strong>2.0</strong></td>
+<td class="best-score"><strong>2.0</strong></td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>0.0</td>
+</tr>
+</tbody>
+<tfoot><tr><th scope="row">Overall average</th>
+<td>1.1</td>
+<td>0.0</td>
+<td>0.7</td>
+<td>2.7</td>
+<td>3.6</td>
+<td>1.8</td>
+<td>1.1</td>
+<td class="best-score">4.22</td>
+<td>1.33</td>
+<td>0.67</td>
+<td>1.11</td>
+</tr></tfoot></table></div>
+<p class="small-note">Scroll horizontally to see all models. The task labels stay visible while comparing scores.</p>
+<p class="small-note">GPT-6 Astra is evaluated separately as a direct policy: 12.2% overall success with 10 rollouts per task. This smaller evaluation protocol differs from the comparison above.</p>
 </div></section>
 <section id="grounding" class="section container">
-<div class="section-heading"><div><p class="eyebrow">Grounding ablation</p><h2>What changes when geometry is explicit?</h2></div><p>Four grounding strategies, two model architectures, and three quantitative capabilities.</p></div>
-<div class="protocol-note"><strong>Controlled supplementary protocol</strong><p>For each capability: 100 demonstration episodes for fine-tuning and 100 independent, held-out, in-distribution evaluation episodes. Each model is fine-tuned separately under each strategy using identical training episodes and evaluation configurations. Capability scores are macro-averages over three task families, so these ablation scores should be read separately from the main benchmark.</p></div>
-<div class="grounding-layout"><div class="table-scroll" tabindex="0" role="region" aria-label="Grounding ablation success rates"><table><caption>Success rate (%) · supplementary spatial and physical grounding ablation</caption><thead><tr><th scope="col">Grounding strategy</th><th scope="col">π<sub>0.5</sub></th><th scope="col">MolmoAct2</th></tr></thead>
-<tbody><tr class="table-group"><th colspan="3" scope="rowgroup">Spatial Understanding</th></tr>
-<tr><th scope="row">Original</th><td>2.0</td><td>8.0</td></tr>
-<tr><th scope="row">Visual Prompting</th><td>10.0</td><td>10.0</td></tr>
-<tr><th scope="row">3D Scene Graph Text</th><td>22.0</td><td>28.0</td></tr>
-<tr><th scope="row">3D Scene Graph Grounding</th><td><strong>24.0</strong></td><td><strong>30.0</strong></td></tr>
-</tbody>
-<tbody><tr class="table-group"><th colspan="3" scope="rowgroup">Spatial Control</th></tr>
-<tr><th scope="row">Original</th><td>3.0</td><td>4.0</td></tr>
-<tr><th scope="row">Visual Prompting</th><td>13.0</td><td>5.0</td></tr>
-<tr><th scope="row">3D Scene Graph Text</th><td>18.0</td><td>26.0</td></tr>
-<tr><th scope="row">3D Scene Graph Grounding</th><td><strong>23.0</strong></td><td><strong>28.0</strong></td></tr>
-</tbody>
-<tbody><tr class="table-group"><th colspan="3" scope="rowgroup">Long-Horizon Planning</th></tr>
-<tr><th scope="row">Original</th><td>1.0</td><td>1.0</td></tr>
-<tr><th scope="row">Visual Prompting</th><td>9.0</td><td>2.0</td></tr>
-<tr><th scope="row">3D Scene Graph Text</th><td>10.0</td><td>17.0</td></tr>
-<tr><th scope="row">3D Scene Graph Grounding</th><td><strong>12.0</strong></td><td><strong>18.0</strong></td></tr>
-</tbody>
-</table></div><div class="grounding-notes"><h3>How the inputs change</h3><dl><dt>Original</dt><dd>Standard observations and language instructions.</dd><dt>Visual Prompting</dt><dd>Explicit geometric cues added to visual observations.</dd><dt>3D Scene Graph Text</dt><dd>Object attributes and metric relationships included in the instruction.</dd><dt>3D Scene Graph Grounding</dt><dd>Scene graph features concatenated into the robot proprioception embedding.</dd></dl><div class="gain-callout"><strong>+22 / +24 / +17 pp</strong><p>MolmoAct2’s gains from embedding-level grounding over its original setting, for understanding, control, and planning.</p></div><p class="small-note">Most of the improvement already appears with textual scene graphs. Embedding-level grounding adds 2, 2, and 1 percentage points for MolmoAct2.</p></div></div>
+<div class="section-heading"><div><p class="eyebrow">Grounding ablation</p><h2>Better geometry. More precise actions.</h2></div><p>Explicit scene geometry improves both models across all three capabilities.</p></div>
+<div class="chart-heading"><h3>Success rate by grounding strategy</h3><p>All charts share a 0–30% scale.</p></div>
+<div class="grounding-charts">
+<figure class="grounding-chart"><figcaption>Spatial Understanding</figcaption>
+<div class="model-chart"><h4>π<sub>0.5</sub></h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="2"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:6.666667%"></span></span><span class="bar-value">2<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="10"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:33.333333%"></span></span><span class="bar-value">10<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="22"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:73.333333%"></span></span><span class="bar-value">22<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="24"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:80.000000%"></span></span><span class="bar-value">24<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="model-chart"><h4>MolmoAct2</h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="8"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:26.666667%"></span></span><span class="bar-value">8<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="10"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:33.333333%"></span></span><span class="bar-value">10<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="28"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:93.333333%"></span></span><span class="bar-value">28<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="30"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:100.000000%"></span></span><span class="bar-value">30<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="bar-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30%</span></div></figure>
+<figure class="grounding-chart"><figcaption>Spatial Control</figcaption>
+<div class="model-chart"><h4>π<sub>0.5</sub></h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="3"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:10.000000%"></span></span><span class="bar-value">3<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="13"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:43.333333%"></span></span><span class="bar-value">13<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="18"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:60.000000%"></span></span><span class="bar-value">18<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="23"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:76.666667%"></span></span><span class="bar-value">23<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="model-chart"><h4>MolmoAct2</h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="4"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:13.333333%"></span></span><span class="bar-value">4<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="5"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:16.666667%"></span></span><span class="bar-value">5<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="26"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:86.666667%"></span></span><span class="bar-value">26<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="28"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:93.333333%"></span></span><span class="bar-value">28<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="bar-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30%</span></div></figure>
+<figure class="grounding-chart"><figcaption>Long-Horizon Planning</figcaption>
+<div class="model-chart"><h4>π<sub>0.5</sub></h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="1"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:3.333333%"></span></span><span class="bar-value">1<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="9"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:30.000000%"></span></span><span class="bar-value">9<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="10"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:33.333333%"></span></span><span class="bar-value">10<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="12"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:40.000000%"></span></span><span class="bar-value">12<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="model-chart"><h4>MolmoAct2</h4><dl>
+<div class="bar-row" data-strategy="Original observations and instruction" data-value="1"><dt>Original</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar original" style="width:3.333333%"></span></span><span class="bar-value">1<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="Visual Prompting" data-value="2"><dt>Visual cues</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar visual" style="width:6.666667%"></span></span><span class="bar-value">2<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Text" data-value="17"><dt>Graph text</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar text" style="width:56.666667%"></span></span><span class="bar-value">17<span class="sr-only"> percent success</span></span></dd></div>
+<div class="bar-row" data-strategy="3D Scene Graph Grounding" data-value="18"><dt>Graph features</dt><dd><span class="bar-track" aria-hidden="true"><span class="chart-bar features" style="width:60.000000%"></span></span><span class="bar-value">18<span class="sr-only"> percent success</span></span></dd></div>
+</dl></div>
+<div class="bar-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30%</span></div></figure>
+</div>
+<div class="strategy-key"><div><span class="strategy-swatch original"></span><p><strong>Original</strong>Standard observations and language.</p></div><div><span class="strategy-swatch visual"></span><p><strong>Visual cues</strong>Geometric annotations in the visual input.</p></div><div><span class="strategy-swatch text"></span><p><strong>Graph text</strong>Object geometry and metric relations in the instruction.</p></div><div><span class="strategy-swatch features"></span><p><strong>Graph features</strong>Scene graph features concatenated into the proprioception embedding.</p></div></div>
+<div class="ablation-protocol"><strong>Evaluation setting</strong><p>Per capability: 100 demonstrations for fine-tuning and 100 independent, held-out, in-distribution evaluation episodes. Each model and strategy uses the same training episodes and evaluation configurations. Scores are macro-averages over the capability’s three task families. This controlled ablation uses a different protocol from the main benchmark.</p></div>
+<div class="key-findings"><article><p class="eyebrow">Geometric information</p><h3>Most gains arrive with graph text.</h3><p>For MolmoAct2, textual scene graphs raise success from 8% to 28% in understanding, 4% to 26% in control, and 1% to 17% in planning. Embedding the graph adds another 2, 2, and 1 percentage points.</p></article><article><p class="eyebrow">Scene diversity</p><h3>Learnable tasks. Difficult generalization.</h3><p>In the scene-randomization ablation, GR00T reaches 32% success in Spatial Understanding with fixed configurations. Performance falls as randomization increases, while long-horizon planning remains difficult even in fixed scenes.</p></article></div>
 </section>
-<section id="diagnostics" class="section diagnostic-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Diagnostic studies</p><h2>Where quantitative grounding breaks down.</h2></div><p>Scene diversity, tolerance, and internal representations reveal different sources of difficulty.</p></div>
-<article class="diagnostic-split"><div><h3>Scene diversity ablation</h3><p>Four models are compared under fixed (α = 0), moderate (α = 0.5), and full (α = 1) randomization. Success decreases as the environment becomes more diverse.</p><p>GR00T reaches 32% success in Spatial Understanding under fixed configurations, showing that the tasks provide learnable supervision. Long-Horizon Planning remains difficult even when scene variation is reduced.</p><p class="small-note">Panels use different vertical scales. Each reports a capability-level success rate, rather than the nine-family overall score.</p></div><figure class="paper-figure"><a href="assets/diversity_vertical.webp" target="_blank" rel="noopener" aria-label="Open scene diversity ablation for four policies across three capabilities at full size (new tab)"><img src="assets/diversity_vertical.webp" width="1799" height="2200" loading="lazy" alt="Scene diversity ablation for four policies across three capabilities"></a><figcaption>GR00T, π<sub>0.5</sub>, GAM, and SpatialVLA under increasing randomization. The main benchmark uses full randomization.</figcaption></figure></article>
-<article class="result-block"><h3>Sensitivity to numerical tolerance</h3><p class="result-intro">Normalized Tolerance Success Rate (NTSR@τ) relaxes each constraint by τ times its maximum feasible deviation, in addition to its original tolerance. At τ = 0%, it recovers the original numerical success criterion. Looser tolerances improve some control tasks, but overall success remains limited, especially for planning.</p><figure class="paper-figure"><a href="assets/tolerance.webp" target="_blank" rel="noopener" aria-label="Open tolerance sensitivity across nine task families and seven vla models at full size (new tab)"><img src="assets/tolerance.webp" width="2200" height="1033" loading="lazy" alt="Tolerance sensitivity across nine task families and seven VLA models"></a><figcaption>NTSR at τ = 0%, 10%, 20%, and 30%. Every constraint must remain within its relaxed tolerance for an episode to succeed. Select the plot to inspect individual curves.</figcaption></figure></article>
-<div class="diagnostic-grid"><article><h3>Numerical information across action layers</h3><p>In 100 fixed scenes, requested distances vary between 10, 20, and 30 cm while observations, robot states, and initial action noise stay unchanged. Linear probes are evaluated across 30 scene-group splits.</p><figure class="paper-figure"><a href="assets/action_probe_consistency.webp" target="_blank" rel="noopener" aria-label="Open layer-wise distance probe accuracy for pi 0.5 at euler steps 5 and 10 at full size (new tab)"><img src="assets/action_probe_consistency.webp" width="2200" height="1690" loading="lazy" alt="Layer-wise distance probe accuracy for pi 0.5 at Euler steps 5 and 10"></a><figcaption>At Euler step 10, accuracy drops from 77% at layer 2 to 46% at layer 18; at step 5, it drops from 64% to 45%. Shading shows the 2.5th–97.5th percentiles.</figcaption></figure><p class="small-note">Reduced linear decodability does not establish that numerical information has been lost.</p></article><article><h3>Attention to numbers and units</h3><p>The supplementary GAM analysis compares instruction-token attention in one failed and one successful episode. Both emphasize object tokens; the successful example also attends strongly to quantities and units.</p><figure class="paper-figure"><a href="assets/instruction_attention_comparison.webp" target="_blank" rel="noopener" aria-label="Open instruction attention comparison between a failed and successful gam episode at full size (new tab)"><img src="assets/instruction_attention_comparison.webp" width="2200" height="2006" loading="lazy" alt="Instruction attention comparison between a failed and successful GAM episode"></a><figcaption>The successful example emphasizes quantitative tokens such as “320”, “cm”, and “2”; the failed example emphasizes spatial and reference-related terms.</figcaption></figure><p class="small-note">This qualitative comparison suggests a role for numerical grounding; attention patterns do not establish causality.</p></article></div></div></section>
-<section id="partial-progress" class="section container"><div class="section-heading"><div><p class="eyebrow">Long-horizon planning</p><h2>Even partial progress is difficult.</h2></div><p>Subtask Completion Rate (SCR) measures completed intermediate subtasks, whether or not the full task succeeds.</p></div><div class="table-scroll" tabindex="0" role="region" aria-label="Long-horizon subtask completion rates"><table><caption>SCR (%) · original seven baselines · supplementary policies do not have reported SCR values in the supplied manuscript</caption><thead><tr><th scope="col">Policy</th><th scope="col">Sequencing &amp; Allocation</th><th scope="col">Constructive Planning</th><th scope="col">Feedback-Driven Planning</th><th scope="col">Average</th></tr></thead><tbody>
-<tr><th scope="row">π<sub>0.5</sub></th>
-<td>1.50</td>
-<td>1.25</td>
-<td>2.00</td>
-<td>1.58</td>
-</tr>
-<tr><th scope="row">GR00T N1.7</th>
-<td>0.00</td>
-<td>0.00</td>
-<td>0.00</td>
-<td>0.00</td>
-</tr>
-<tr><th scope="row">OpenVLA</th>
-<td>0.25</td>
-<td>0.75</td>
-<td>0.56</td>
-<td>0.52</td>
-</tr>
-<tr><th scope="row">GAM</th>
-<td>3.14</td>
-<td>4.33</td>
-<td>3.67</td>
-<td>3.71</td>
-</tr>
-<tr><th scope="row">SpatialVLA</th>
-<td><strong>3.57</strong></td>
-<td><strong>4.52</strong></td>
-<td>3.56</td>
-<td><strong>3.88</strong></td>
-</tr>
-<tr><th scope="row">Spatial Forcing</th>
-<td>2.73</td>
-<td>3.25</td>
-<td><strong>4.33</strong></td>
-<td>3.44</td>
-</tr>
-<tr><th scope="row">FALCON</th>
-<td>1.40</td>
-<td>2.56</td>
-<td>3.67</td>
-<td>2.54</td>
-</tr>
-</tbody></table></div><p class="small-note">SpatialVLA has the highest average SCR at 3.88%, followed by GAM at 3.71% and Spatial Forcing at 3.44%. Bold values mark the best result per column.</p></section>
-<section id="failure-analysis" class="section diagnostic-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">Failure analysis</p><h2>From selecting the target to executing the plan.</h2></div><p>Five observed failure types reveal challenges beyond numerical precision alone.</p></div><figure class="paper-figure"><a href="assets/error_distribution.webp" target="_blank" rel="noopener" aria-label="Open failure-type distribution by capability and overall at full size (new tab)"><img src="assets/error_distribution.webp" width="2200" height="922" loading="lazy" alt="Failure-type distribution by capability and overall"></a><figcaption>Overall failures include manipulation execution (34.8%), target grounding (29.3%), metric control (16.5%), action stagnation (13.5%), and temporal order (5.9%). Percentages are reported in the paper’s error-distribution figure.</figcaption></figure>
-<div class="failure-definitions"><article><h3>Target grounding</h3><p>Choosing the wrong object, reference frame, direction, or numerical property.</p></article><article><h3>Metric control</h3><p>Moving the intended object but missing a specified displacement, rotation, or pose.</p></article><article><h3>Manipulation execution</h3><p>Failing to grasp, hold, place, or assemble the intended object.</p></article><article><h3>Temporal order</h3><p>Following an incorrect sequence for ordering, allocation, or construction.</p></article><article><h3>Action stagnation</h3><p>Repeating movements without making meaningful task progress.</p></article></div><figure class="paper-figure"><a href="assets/failure.webp" target="_blank" rel="noopener" aria-label="Open qualitative examples of five robotic manipulation failure types at full size (new tab)"><img src="assets/failure.webp" width="2200" height="1014" loading="lazy" alt="Qualitative examples of five robotic manipulation failure types"></a><figcaption>Representative failure cases from the benchmark. These examples illustrate observed errors; they are not successful demonstrations.</figcaption></figure></div></section>
 <section id="resources" class="section container resources"><div><p class="eyebrow">Continue exploring</p><h2>Project resources.</h2><p>Follow the project repository for releases and updates.</p><a class="button primary" href="https://github.com/UARK-AICV/PhysQuant">View GitHub repository</a><div class="release-notes"><p><strong>Paper</strong><span>Public link not yet available</span></p><p><strong>Dataset</strong><span>Public link not yet available</span></p></div></div><div class="citation-panel"><div class="citation-heading"><h3>Project citation</h3><button id="copy-citation" type="button">Copy BibTeX</button></div><pre><code id="citation">@misc{nguyen_physquant,
   title = {PhysQuant: A Study of Quantitative
     Physical Understanding, Control, and Planning
