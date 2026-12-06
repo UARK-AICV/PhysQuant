@@ -4,7 +4,7 @@ Project website for **PhysQuant: A Study of Quantitative Physical Understanding,
 
 **Authors:** Phu Loc Nguyen, Hao Vo, Cuong Ngo, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
 
-The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, key findings, and a copyable project citation.
+The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, visible data collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, a dedicated data-diversity experiment, key findings, and a copyable project citation.
 
 ## Preview locally
 
@@ -74,13 +74,23 @@ These marks identify author affiliations. They remain the respective institution
 
 The main table keeps task families in rows, grouped into Spatial Understanding, Spatial Control, and Long-Horizon Planning, with eleven models in columns. MolmoAct2, Cosmos Policy, PiRL, and LaWAM are included alongside the original seven policies. Best values are highlighted per task, including ties; overall averages retain the manuscript precision. The separate direct-policy LLM evaluation is qualified by its different rollout count.
 
-The results section focuses on the main comparison, the four-strategy grounding ablation for π₀.₅ and MolmoAct2, and a short scene-diversity finding. The grounding charts are native HTML/CSS, independently designed for this site, with all 24 source values displayed and a shared 0–30% scale. The distinct 100-demonstration / 100-held-out-episode protocol is stated beside the charts. Attention, layer-probing, tolerance, partial-completion, and failure-analysis sections are omitted to keep the page focused.
+The results section focuses on the main comparison, the four-strategy grounding ablation for π₀.₅ and MolmoAct2, and a dedicated scene-diversity experiment comparing GR00T, π₀.₅, GAM, and SpatialVLA at fixed, moderate, and full randomization. The grounding charts are native HTML/CSS, independently designed for this site, with all 24 source values displayed and a shared 0–30% scale. The distinct 100-demonstration / 100-held-out-episode protocol is stated beside the charts. Attention, layer-probing, tolerance, partial-completion, and failure-analysis sections are omitted to keep the page focused.
+
+### Data collection pipeline
+
+The full collection figure is visible by default and links to its full-size public WebP export. Three numbered stages explain task/asset construction, controlled randomization, and automated cuRobo execution with numerical success verification. The output panel states the recorded modalities, HDF5/LeRobot formats, and distinct simulation (120 Hz), control (30 Hz), and recording (10 Hz) rates. The source is `sec/3_benchmark.tex`, with annotation/storage details corroborated by `sec/X_suppl.tex` in the ignored manuscript extraction.
+
+### Data-diversity experiment
+
+The dedicated `#diversity` section describes Fixed (α=0), Moderate (α=0.5), and Full (α=1) randomization, including camera, lighting, object-pose, and robot-state ranges. This is a scene-randomization study, not a training-dataset-size experiment. The supplied diagnostic subsection does not specify a separate episode count or training budget for this ablation; the site does not assign it the grounding study's protocol.
+
+Three independently designed HTML/CSS grouped-bar charts compare four policies across the three capabilities. Every chart uses the same 0–35% success-rate scale; each bar has a textual setting label and numeric value so color is not the sole encoding. The manuscript supplies curves in `figs/diversity_vertical.pdf`, without a numeric source table. Values were reconstructed from the PDF's vector paths against its axis grid lines and rounded to one decimal place. They are **approximate**, as stated beside the charts. The 32% fixed-scene GR00T finding is independently stated in `sec/4_experiments.tex`. Replace reconstructed values with raw experiment logs if those become available; do not use these estimates to revise the main benchmark table.
 
 Original manuscript files remain ignored. Results charts do not depend on rasterized paper figures; the overview and collection illustrations remain unchanged.
 
 ## Design and media handoff
 
-The current redesign follows the user-selected [RoboWorM project page](https://roboworm.github.io/roboworm/): a fixed desktop contents rail, serif paper typography, a left-aligned manuscript header, a wide overview-video area, compact statistics, and light research sections. The three-capability demonstrations sit with the interactive task gallery; 3D observations, data construction, the main table, and native ablation charts follow in research order. The main table still uses task-family rows and model columns. Task illustrations were extracted from the supplied paper at their original resolution, rather than enlarged from small camera frames. Inter UI fonts and STIX Two Text prose fonts are served locally; their OFL licenses are in `site/assets/fonts/`.
+The current redesign follows the user-selected [RoboWorM project page](https://roboworm.github.io/roboworm/): a fixed desktop contents rail, serif paper typography, a left-aligned manuscript header, a wide overview-video area, compact statistics, and light research sections. The three-capability demonstrations sit with the interactive task gallery; 3D observations, the visible collection pipeline, the main table, grounding ablations, and the dedicated data-diversity experiment follow in research order. The main table still uses task-family rows and model columns. Task illustrations were extracted from the supplied paper at their original resolution, rather than enlarged from small camera frames. Inter UI fonts and STIX Two Text prose fonts are served locally; their OFL licenses are in `site/assets/fonts/`.
 
 The primary design reference is [RoboWorM](https://roboworm.github.io/roboworm/). Earlier references reviewed for demonstration-led research pages:
 
