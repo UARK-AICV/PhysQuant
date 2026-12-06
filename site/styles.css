@@ -125,6 +125,23 @@ sup { color: var(--accent); margin-left: 2px; }
 .authors { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 4px 18px; font-size: 1rem; margin: 24px 0 0; max-width: 960px; color: var(--ink); font-weight: 500; }
 .authors span { white-space: nowrap; }
 .affiliations { display: flex; justify-content: flex-start; flex-wrap: wrap; gap: 3px 20px; max-width: 950px; margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
+/* Original institution artwork, with space for differing logo proportions. */
+.institution-logos { list-style: none; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); align-items: center; gap: 4px 24px; margin: 24px 0 0; padding: 12px 24px; border-block: 1px solid var(--line); background: #fff; }
+.institution-logos li { min-width: 0; }
+.institution-logos a { display: flex; align-items: center; justify-content: center; min-height: 90px; border-radius: 3px; }
+.institution-logos img { width: 190px; max-width: 100%; height: auto; }
+.institution-logos .institution-imprs { width: 150px; }
+.institution-tennessee img { width: 230px; }
+@media (min-width: 1450px) {
+  .institution-logos { grid-template-columns: repeat(5,minmax(0,1fr)) minmax(0,1.4fr); gap: 20px; padding: 12px 20px; }
+}
+@media (max-width: 600px) {
+  .institution-logos { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px 22px; padding: 12px 16px; }
+  .institution-logos a { min-height: 76px; }
+  .institution-logos .institution-imprs { width: 125px; }
+  .institution-tennessee { grid-column: 1 / -1; }
+  .institution-tennessee a { min-height: 100px; }
+}
 .hero-actions { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 1px solid #d6dce6; border-radius: 999px; font: 500 .875rem/1.2 var(--font); background: white; transition: background .15s; }
 .button:hover { background: var(--surface); transform: translateY(-1px); }

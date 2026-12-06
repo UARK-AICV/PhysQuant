@@ -2,7 +2,7 @@
 
 Project website for **PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models**.
 
-**Authors:** Phu Loc Nguyen, Hao Vo, Ngo Xuan Cuong, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
+**Authors:** Phu Loc Nguyen, Hao Vo, Cuong Ngo, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
 
 The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, key findings, and a copyable project citation.
 
@@ -52,6 +52,23 @@ git status --short --untracked-files=all
 All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The eleven-policy comparison uses 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
 No conference acceptance, publication date, or release availability is asserted. Public paper and dataset links were not present in the supplied content, so their availability is stated explicitly. Update these and the project citation when release details are known.
+
+## Author affiliations and institution logos
+
+The author header uses the supplied affiliations: Arkansas/AICV (1), Stuttgart (2), DFKI (3), IMPRS-IS (4), Liverpool (5), and Tennessee, Knoxville (6). Duy Minh Ho Nguyen is affiliated with 2, 3, and 4; Khoa Vo with 6, as confirmed by the project owner. The citation uses **Cuong Ngo**.
+
+The responsive institution strip follows the RoboWorM header reference. Artwork is served locally from `site/assets/affiliations/`, with descriptive alternative text and links to the institutions. Logos retain their original proportions and colors; the Arkansas university logo represents the AICV affiliation.
+
+| Asset | Official source |
+| --- | --- |
+| `arkansas.png` | [University of Arkansas brand downloads](https://brand.uark.edu/graphic-identity/downloads.php), horizontal PNG |
+| `stuttgart.png` | [University of Stuttgart corporate design](https://www.beschaeftigte.uni-stuttgart.de/uni-services/kommunikation-und-marketing/corporate-design/logo-und-schrift/), English transparent PNG |
+| `dfki.svg` | [DFKI logo downloads](https://www.dfki.de/en/web/news-media/press/logos-nutzungsrichtlinien), four-line wordmark SVG from the official ZIP, retrieved through the institution's `www-live.dfki.de` host |
+| `imprs.png` | [IMPRS-IS logos](https://imprs.is.mpg.de/logos), official PNG |
+| `liverpool.svg` | [University of Liverpool homepage](https://www.liverpool.ac.uk/), inline header SVG extracted with its original navy fill (`#212b58`) from the site's stylesheet |
+| `tennessee.jpg` | [University of Tennessee brand standards](https://brand.utk.edu/logos/), left-aligned RGB logo with original clear space |
+
+These marks identify author affiliations. They remain the respective institutions' trademarks; institution-specific artwork and usage guidance apply. Downloaded source archives and temporary research files stay in ignored `.local/`; only the six selected public logo assets are included in the site.
 
 ## Results presentation
 
