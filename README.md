@@ -44,11 +44,12 @@ git status --short --untracked-files=all
 ## Content maintenance
 
 - `site/index.html`: author order, affiliations, research summary, reported results, and project citation.
-- `site/app.js`: task descriptions, representative instructions, and observation selection.
+- `site/app.js`: task descriptions, observation selection, and optional video players.
+- `site/media.js`: rollout and 3D-geometry video source configuration.
 - `site/styles.css`: responsive layout and styling.
 - `site/assets/`: optimized website images derived from the supplied manuscript.
 
-All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The seven VLA results use 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
+All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The eleven-policy comparison uses 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
 No conference acceptance, publication date, or release availability is asserted. Public paper and dataset links were not present in the supplied content, so their availability is stated explicitly. Update these and the project citation when release details are known.
 
@@ -59,3 +60,49 @@ The main table keeps task families in rows, grouped into Spatial Understanding, 
 The results section focuses on the main comparison, the four-strategy grounding ablation for π₀.₅ and MolmoAct2, and a short scene-diversity finding. The grounding charts are native HTML/CSS, independently designed for this site, with all 24 source values displayed and a shared 0–30% scale. The distinct 100-demonstration / 100-held-out-episode protocol is stated beside the charts. Attention, layer-probing, tolerance, partial-completion, and failure-analysis sections are omitted to keep the page focused.
 
 Original manuscript files remain ignored. Results charts do not depend on rasterized paper figures; the overview and collection illustrations remain unchanged.
+
+## Design and media handoff
+
+The current redesign follows the user-selected [RoboWorM project page](https://roboworm.github.io/roboworm/): a fixed desktop contents rail, serif paper typography, a left-aligned manuscript header, a wide overview-video area, compact statistics, and light research sections. The three-capability demonstrations sit with the interactive task gallery; 3D observations, data construction, the main table, and native ablation charts follow in research order. The main table still uses task-family rows and model columns. Task illustrations were extracted from the supplied paper at their original resolution, rather than enlarged from small camera frames. Inter UI fonts and STIX Two Text prose fonts are served locally; their OFL licenses are in `site/assets/fonts/`.
+
+The primary design reference is [RoboWorM](https://roboworm.github.io/roboworm/). Earlier references reviewed for demonstration-led research pages:
+
+- [OpenVLA](https://openvla.github.io/)
+- [Mobile ALOHA](https://mobile-aloha.github.io/)
+- [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/)
+
+These inform the presentation; no code or media from those projects is reused.
+
+### Videos to supply next
+
+The current page uses labeled stills. `site/media.js` defines five video-ready slots. Set a slot's `src` to a relative MP4/WebM path or a direct hosted video URL to activate its native player. Regular YouTube or Google Drive share pages are not direct video URLs. Keep `src` empty until the real file is available. Videos have playback controls and do not autoplay; a failed video restores its still image.
+
+| Slot | Most useful footage | Suggested length |
+| --- | --- | --- |
+| `overview` | A short overview connecting the benchmark, task rollouts, and 3D annotations | 20–30 seconds |
+| `understanding` | Successful selection based on an explicit measurement; show the instruction and selected object | 8–15 seconds |
+| `control` | A measured translation or rotation; show the requested and achieved displacement/angle | 8–15 seconds |
+| `planning` | A complete ordering, construction, or feedback-dependent sequence; keep the final structure visible | 15–30 seconds |
+| `geometry` | Synchronized RGB, point-cloud, and scene-graph views of the same episode, with readable dimensions and relations | 15–25 seconds |
+
+For the three capability slots, prefer clips corresponding to the displayed examples (10 cm rod selection, 90° L-block rotation, and an 18 cm tower). If you provide different tasks, update each card's instruction and poster to match the clip. The current illustrative frames are not represented as a synchronized episode.
+
+**Most useful optional addition:** a matched side-by-side comparison of a policy with and without scene-graph grounding. A comparison should identify the policy and settings and use the same task and initial scene when possible. Label successful expert demonstrations separately from model evaluations; do not imply that a curated success clip represents the overall success rate.
+
+Preferred delivery: H.264 MP4, 1080p, 24–30 fps, 16:9 where possible. Preserve the complete action, state any speed-up, keep metric labels readable on mobile, and leave a short view of the final result. Audio is optional; provide an English `.vtt` caption file if spoken narration carries information. Aim for 5–15 MB per short web clip. Larger source recordings can stay outside Git, with compressed website exports under `site/assets/videos/` or on a direct media host.
+
+For each clip, include: filename/link, task family, exact instruction, policy or expert controller, success/failure, playback speed, and whether RGB/point-cloud/scene-graph streams are synchronized. Also supply the paper URL, dataset URL, and author homepage links when ready; these complete the project's resource links without invented destinations.
+
+Example configuration:
+
+```js
+understanding: {
+  src: 'assets/videos/understanding.mp4',
+  type: 'video/mp4',
+  poster: 'assets/measurement.webp',
+  label: 'Spatial Understanding rollout',
+  captions: ''
+}
+```
+
+Validation covers HTML, CSS syntax, all twelve task/view combinations, the citation copy path and fallback, chart scales, benchmark values, and local assets. Visual browser review could not run because computer-use permission was unavailable; desktop and mobile rendering still need that final review.

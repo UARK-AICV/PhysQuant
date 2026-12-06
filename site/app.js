@@ -34,7 +34,7 @@ function renderTasks() {
     const card = document.createElement('article');
     card.className = 'task-card';
     const image = document.createElement('img');
-    image.src = `assets/${id}1_${view}.webp`;
+    image.src = view === 'illustration' ? `assets/${id}_illustration.webp` : `assets/${id}1_${view}.webp`;
     image.alt = `${name}: representative ${viewName.toLowerCase()} observation from PhysQuant.`;
     image.width = 640;
     image.height = 480;
@@ -81,3 +81,66 @@ document.querySelector('#copy-citation').addEventListener('click', async () => {
     status.textContent = 'Citation selected. Press Ctrl+C or Command+C to copy.';
   }
 });
+
+// Keep real stills as fallbacks; attach native video players only for supplied clips.
+Object.entries(window.PHYSQUANT_MEDIA || {}).forEach(([slot, media]) => {
+  if (!media.src) return;
+  const container = document.querySelector(`[data-media-slot="${slot}"]`);
+  if (!container) return;
+  const fallback = [...container.childNodes].map(node => node.cloneNode(true));
+  const video = document.createElement('video');
+  video.controls = true;
+  video.playsInline = true;
+  video.preload = 'none';
+  video.poster = media.poster;
+  video.setAttribute('aria-label', media.label);
+  const source = document.createElement('source');
+  source.src = media.src;
+  source.type = media.type || 'video/mp4';
+  video.append(source);
+  if (media.captions) {
+    const track = document.createElement('track');
+    track.kind = 'captions';
+    track.src = media.captions;
+    track.srclang = 'en';
+    track.label = 'English';
+    video.append(track);
+  }
+  const status = document.querySelector(`[data-media-status="${slot}"]`);
+  if (status) status.textContent = 'Demonstration video';
+  const note = document.querySelector(`[data-media-note="${slot}"]`);
+  if (note) note.hidden = true;
+  const restoreStill = () => {
+    container.replaceChildren(...fallback);
+    if (status) status.textContent = 'Video unavailable · still shown';
+    if (note) note.hidden = false;
+    const demoNote = document.querySelector('[data-media-note="demos"]');
+    if (demoNote) demoNote.hidden = false;
+  };
+  video.addEventListener('error', restoreStill, { once: true });
+  source.addEventListener('error', restoreStill, { once: true });
+  container.replaceChildren(video);
+});
+
+const demoNote = document.querySelector('[data-media-note="demos"]');
+if (demoNote && ['understanding', 'control', 'planning'].every(slot => window.PHYSQUANT_MEDIA?.[slot]?.src)) {
+  demoNote.hidden = true;
+}
+
+// Follow the reader's current section in the desktop contents rail.
+if ('IntersectionObserver' in window) {
+  const links = [...document.querySelectorAll('.contents-rail nav a')];
+  const sectionObserver = new window.IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting);
+    if (!visible.length) return;
+    const id = visible[visible.length - 1].target.id;
+    links.forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
+  links.forEach(link => {
+    const section = document.querySelector(link.getAttribute('href'));
+    if (section) sectionObserver.observe(section);
+  });
+}
