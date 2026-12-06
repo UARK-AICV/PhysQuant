@@ -26,6 +26,8 @@ Expected URL after successful deployment: **https://uark-aicv.github.io/PhysQuan
 
 The deployment uploads **only `site/`**, never the repository root or private manuscript files. Relative asset paths support the `/PhysQuant/` project path and local previews.
 
+Pages artifacts are named with the workflow run ID and attempt number. Upload and deployment use the same name, preventing artifacts retained from earlier attempts from colliding on a rerun. The workflow uses Node.js 24-compatible actions. After changing the workflow, push the commit or start a fresh manual run on `main`; rerunning an old failed run uses its original workflow revision.
+
 ## Source archive and Git hygiene
 
 - `*.zip` ignores the original manuscript archive.
