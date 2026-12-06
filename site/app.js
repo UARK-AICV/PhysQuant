@@ -127,9 +127,9 @@ if (demoNote && ['understanding', 'control', 'planning'].every(slot => window.PH
   demoNote.hidden = true;
 }
 
-// Follow the reader's current section in the desktop contents rail.
+// Follow the reader's current section in the section navigation.
 if ('IntersectionObserver' in window) {
-  const links = [...document.querySelectorAll('.contents-rail nav a')];
+  const links = [...document.querySelectorAll('.nav-links a')];
   const sectionObserver = new window.IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting);
     if (!visible.length) return;

@@ -57,7 +57,7 @@ No conference acceptance, publication date, or release availability is asserted.
 
 The author header uses the supplied affiliations: Arkansas/AICV (1), Stuttgart (2), DFKI (3), IMPRS-IS (4), Liverpool (5), and Tennessee, Knoxville (6). Duy Minh Ho Nguyen is affiliated with 2, 3, and 4; Khoa Vo with 6, as confirmed by the project owner. The citation uses **Cuong Ngo**.
 
-The responsive institution strip follows the RoboWorM header reference. Artwork is served locally from `site/assets/affiliations/`, with descriptive alternative text and links to the institutions. Logos retain their original proportions and colors; the Arkansas university logo represents the AICV affiliation.
+The responsive institution strip retains the six-logo research-header pattern from the RoboWorM reference. Artwork is served locally from `site/assets/affiliations/`, with descriptive alternative text and links to the institutions. Logos retain their original proportions and colors; the Arkansas university logo represents the AICV affiliation.
 
 | Asset | Official source |
 | --- | --- |
@@ -90,15 +90,13 @@ Original manuscript files remain ignored. Results charts do not depend on raster
 
 ## Design and media handoff
 
-The current redesign follows the user-selected [RoboWorM project page](https://roboworm.github.io/roboworm/): a fixed desktop contents rail, serif paper typography, a left-aligned manuscript header, a wide overview-video area, compact statistics, and light research sections. The three-capability demonstrations sit with the interactive task gallery; 3D observations, the visible collection pipeline, the main table, grounding ablations, and the dedicated data-diversity experiment follow in research order. The main table still uses task-family rows and model columns. Task illustrations were extracted from the supplied paper at their original resolution, rather than enlarged from small camera frames. Inter UI fonts and STIX Two Text prose fonts are served locally; their OFL licenses are in `site/assets/fonts/`.
+The current visual direction combines the user-selected [PhyDEX](https://uark-aicv.github.io/PhyDEX/) and [RoboGaze](https://robogaze-eval.github.io/) references: a charcoal opening with actual PhysQuant task illustrations, a large copper-accented project name, editorial serif section headings, clean sans-serif body text, and spacious white research sections. A full-width forest-green section presents 3D observations. The top section navigation replaces the earlier desktop sidebar and tracks the active section.
 
-The primary design reference is [RoboWorM](https://roboworm.github.io/roboworm/). Earlier references reviewed for demonstration-led research pages:
+The author and institution band follows the hero, with all six original logos. The abstract and complete benchmark illustration lead into the task gallery, 3D observations, full collection pipeline, main table, grounding study, and diversity experiment. Green shades identify grounding strategies; copper shades identify randomization levels. All result values, protocols, author mappings, and table organization are retained. The three illustrative hero examples are not evaluation rollouts or synchronized views of an episode.
 
-- [OpenVLA](https://openvla.github.io/)
-- [Mobile ALOHA](https://mobile-aloha.github.io/)
-- [Diffusion Policy](https://diffusion-policy.cs.columbia.edu/)
+The main table remains task-family rows and model columns. Figures, datasets, and animations from the reference sites are not reused. Inter and STIX Two Text are served locally with their existing OFL licenses. RoboWorM informed the earlier iteration; the latest references guide the current layout.
 
-These inform the presentation; no code or media from those projects is reused.
+Responsive layouts cover wide desktops, tablets, and phones. The navigation scrolls horizontally on small screens; chart panels stack, and the benchmark table keeps its labeled horizontal scrolling region. Hover effects respect reduced-motion preferences. No loader, artificial progress animation, or invented video playback is added.
 
 ### Videos to supply next
 
@@ -132,4 +130,4 @@ understanding: {
 }
 ```
 
-Validation covers HTML, CSS syntax, all twelve task/view combinations, the citation copy path and fallback, chart scales, benchmark values, and local assets. Visual browser review could not run because computer-use permission was unavailable; desktop and mobile rendering still need that final review.
+Validation covers HTML, CSS syntax, all twelve task/view combinations, the citation copy path and fallback, chart scales, benchmark values, and local assets. Visual browser review could not run: the browser connector was unavailable, and native Chrome access timed out. Desktop and mobile rendering still need that final review.
