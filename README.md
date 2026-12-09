@@ -4,7 +4,7 @@ Project website for **PhysQuant: A Study of Quantitative Physical Understanding,
 
 **Authors:** Phu Loc Nguyen, Hao Vo, Cuong Ngo, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
 
-The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, a 3×3 task-video gallery, visible data collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, a dedicated data-diversity experiment, key findings, and a copyable project citation.
+The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, a large task-video gallery, visible data collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, a dedicated data-diversity experiment, key findings, and a copyable project citation.
 
 ## Preview locally
 
@@ -102,9 +102,9 @@ Responsive layouts cover wide desktops, tablets, and phones. The navigation scro
 
 ### Task demonstration videos
 
-`#task-demonstrations`, immediately below the task-family explorer, displays nine supplied clips in a **3×3 desktop grid**, ordered as Spatial Understanding, Spatial Control, and Long-Horizon Planning. It switches to two columns on tablets and one on small phones. Each clip includes robot motion, point clouds, and scene graphs; fullscreen makes the annotations easier to inspect.
+`#task-demonstrations`, immediately below the task-family explorer, displays nine supplied clips in a **3×3 desktop grid within a wider, up-to-1560 px gallery**, ordered as Spatial Understanding, Spatial Control, and Long-Horizon Planning. It switches to two columns at 1000 px and one column at 560 px. Each video has the exact task instruction transcribed from its opening frame beneath it. Each clip includes robot motion, point clouds, and scene graphs; fullscreen makes the annotations easier to inspect.
 
-The three Spatial Understanding clips are encoded at **2× speed**; the other six are encoded at **3× speed**. These speed changes are baked into the files, so browser playback stays at its normal 1× setting. The exports retain **3840×2160**, use H.264/yuv420p at 30 fps, and have MP4 fast-start metadata. The silent source videos contain no audio tracks. Posters are taken from the actual converted clips.
+The three Spatial Understanding clips are encoded at **2× speed**; the other six are encoded at **3× speed**. These speed changes are baked into the files, so browser playback stays at its normal 1× setting. Per the project owner’s preference, the public gallery does not display speed badges or a speed announcement; this encoding information is kept here for maintenance. The exports retain **3840×2160**, use H.264/yuv420p at 30 fps, and have MP4 fast-start metadata. The silent source videos contain no audio tracks. Posters are taken from the actual converted clips.
 
 | Task | Encoded speed | Duration |
 | --- | --- | --- |
