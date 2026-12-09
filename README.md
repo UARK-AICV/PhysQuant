@@ -26,7 +26,7 @@ Expected URL after successful deployment: **https://uark-aicv.github.io/PhysQuan
 
 The deployment uploads **only `site/`**, never the repository root or private manuscript files. Relative asset paths support the `/PhysQuant/` project path and local previews.
 
-Pages artifacts are named with the workflow run ID and attempt number. Upload and deployment use the same name, preventing artifacts retained from earlier attempts from colliding on a rerun. The workflow uses Node.js 24-compatible actions. After changing the workflow, push the commit or start a fresh manual run on `main`; rerunning an old failed run uses its original workflow revision.
+Pages artifacts are named with the workflow run ID and attempt number. Upload and deployment use the same name, preventing artifacts retained from earlier attempts from colliding on a rerun. The workflow uses Node.js 24-compatible actions. After upload, it waits for the exact artifact ID and name to appear in the run-artifacts API before deploying (up to 12 checks, five seconds apart). This handles the observed delay between successful upload and artifact visibility; `actions: read` permits this check. A missing or ambiguous artifact fails explicitly instead of deploying another artifact. After changing the workflow, push the commit or start a fresh manual run on `main`; rerunning an old failed run uses its original workflow revision.
 
 ## Source archive and Git hygiene
 
@@ -53,7 +53,7 @@ git status --short --untracked-files=all
 
 All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The eleven-policy comparison uses 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
-The header provides Code and Data buttons. The dataset links to the owner-provided [PhysQuant Hugging Face dataset](https://huggingface.co/datasets/phulocnguyen/PhysQuant). The paper link remains forthcoming; no conference acceptance or publication date is asserted. Update the paper link and project citation when those details are known.
+The header provides Preprint, Code, and Data buttons, in that order. The dataset links to the owner-provided [PhysQuant Hugging Face dataset](https://huggingface.co/datasets/phulocnguyen/PhysQuant). The [PhysQuant preprint](https://arxiv.org/abs/2612.11964) and BibTeX reference use arXiv:2612.11964 (2026, cs.RO). No conference acceptance is asserted.
 
 ## Author affiliations and institution logos
 
@@ -144,7 +144,7 @@ For the three capability slots, prefer clips corresponding to the displayed exam
 
 Preferred delivery: H.264 MP4, 1080p, 24–30 fps, 16:9 where possible. Preserve the complete action, state any speed-up, keep metric labels readable on mobile, and leave a short view of the final result. Audio is optional; provide an English `.vtt` caption file if spoken narration carries information. Aim for 5–15 MB per short web clip. Larger source recordings can stay outside Git, with compressed website exports under `site/assets/videos/` or on a direct media host.
 
-For each clip, include: filename/link, task family, exact instruction, policy or expert controller, success/failure, playback speed, and whether RGB/point-cloud/scene-graph streams are synchronized. Also supply the paper URL, dataset URL, and author homepage links when ready; these complete the project's resource links without invented destinations.
+For each clip, include: filename/link, task family, exact instruction, policy or expert controller, success/failure, playback speed, and whether RGB/point-cloud/scene-graph streams are synchronized. The preprint and dataset links are configured. Author homepage links can be added when supplied.
 
 Example configuration:
 

@@ -26,7 +26,7 @@
 <p class="hero-kicker">A benchmark for quantitative robot learning</p>
 <h1><span class="hero-name">Phys<span>Quant</span></span> <span class="hero-title">A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models</span></h1>
 <p class="hero-statement">Physical understanding.<br><em>Grounded in centimeters, degrees, and geometry.</em></p>
-<div class="hero-actions"><a class="button primary" href="https://github.com/UARK-AICV/PhysQuant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Code</a><a class="button" href="https://huggingface.co/datasets/phulocnguyen/PhysQuant"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</a></div>
+<div class="hero-actions"><a class="button primary" href="https://arxiv.org/abs/2612.11964"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7zM14 2v5h5M8 12h8M8 16h8"/></svg>Preprint</a><a class="button" href="https://github.com/UARK-AICV/PhysQuant"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>Code</a><a class="button" href="https://huggingface.co/datasets/phulocnguyen/PhysQuant"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Data</a></div>
 </div>
 <div class="hero-visual">
 <figure class="hero-scene"><div class="scene-label"><span>Spatial control</span><span>Task illustration</span></div><img src="assets/st_illustration.webp" width="1200" height="768" alt="A simulated Franka robot manipulating a purple L-shaped block." fetchpriority="high"><figcaption><span>Rotate the L-block counterclockwise.</span><strong>90°</strong></figcaption></figure>
@@ -336,15 +336,18 @@
 <p class="small-note diversity-source">Chart values are approximate, reconstructed from the manuscript’s scene-diversity figure and rounded to one decimal place. This experiment varies scene randomization, not the number of training demonstrations.</p>
 <div class="diversity-findings"><article><p class="eyebrow">Task learnability</p><h3>32% with fixed scenes</h3><p>The manuscript reports 32% success for GR00T in Spatial Understanding under fixed configurations. Reduced variation makes the tasks substantially more learnable.</p></article><article><p class="eyebrow">Generalization</p><h3>Variation exposes a gap</h3><p>Performance declines as randomization increases, showing the difficulty of transferring quantitative manipulation across changing configurations.</p></article><article><p class="eyebrow">Long-horizon planning</p><h3>More than a diversity problem</h3><p>Planning success stays low even in fixed scenes. Reducing environmental variation alone does not resolve the difficulty of completing multi-step quantitative tasks.</p></article></div>
 </div></section>
-<section id="resources" class="section container resources"><div><p class="eyebrow">Resources</p><h2>Code, data, and citation</h2><p>Explore the project code and dataset. Follow the repository for the paper release.</p><a class="button primary" href="https://github.com/UARK-AICV/PhysQuant">Project repository</a><dl class="release-notes"><div><dt>Paper</dt><dd>Public link forthcoming</dd></div><div><dt>Dataset</dt><dd><a href="https://huggingface.co/datasets/phulocnguyen/PhysQuant">Hugging Face</a></dd></div></dl></div><div id="citation-section" class="citation-panel"><div class="citation-heading"><h3>Cite this project</h3><button id="copy-citation" type="button">Copy BibTeX</button></div><pre><code id="citation">@misc{nguyen_physquant,
+<section id="resources" class="section container resources"><div><p class="eyebrow">Resources</p><h2>Code, data, and citation</h2><p>Read the preprint and explore the project code and dataset.</p><a class="button primary" href="https://github.com/UARK-AICV/PhysQuant">Project repository</a><dl class="release-notes"><div><dt>Preprint</dt><dd><a href="https://arxiv.org/abs/2612.11964">arXiv:2612.11964</a></dd></div><div><dt>Dataset</dt><dd><a href="https://huggingface.co/datasets/phulocnguyen/PhysQuant">Hugging Face</a></dd></div></dl></div><div id="citation-section" class="citation-panel"><div class="citation-heading"><h3>Cite this project</h3><button id="copy-citation" type="button">Copy BibTeX</button></div><pre><code id="citation">@misc{nguyen_physquant,
   title = {PhysQuant: A Study of Quantitative
     Physical Understanding, Control, and Planning
     in Vision-Language-Action Models},
   author = {Nguyen, Phu Loc and Vo, Hao and
     Ngo, Cuong and Nguyen, Duy Minh Ho and
     Nguyen, Anh and Vo, Khoa and Le, Ngan},
-  howpublished = {Project website},
-  url = {https://uark-aicv.github.io/PhysQuant/}
-}</code></pre><p id="copy-status" class="small-note" role="status">Project reference. Publication details will be added when available.</p></div></section>
+  year = {2026},
+  eprint = {2612.11964},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.RO},
+  url = {https://arxiv.org/abs/2612.11964}
+}</code></pre><p id="copy-status" class="small-note" role="status">arXiv preprint · cs.RO.</p></div></section>
 </main><footer class="container footer"><a class="wordmark" href="#main">Phys<span>Quant</span></a><p>Physical understanding, measured.</p><a href="https://github.com/UARK-AICV/PhysQuant">GitHub repository</a></footer>
 </body></html>
