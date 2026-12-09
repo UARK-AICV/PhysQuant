@@ -555,3 +555,26 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
   .strategy-key { grid-template-columns: 1fr; }.footer p { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } .task-card:hover,.button:hover { transform: none; } }
+
+/* Nine full-resolution demonstrations, grouped by capability in desktop rows. */
+.task-demonstrations { margin-top: 64px; padding-top: 48px; border-top: 1px solid #d5ded8; scroll-margin-top: 24px; }
+.task-demonstrations .section-heading { margin-bottom: 18px; }
+.task-demonstrations h3 { font: 500 clamp(1.8rem,3vw,2.6rem)/1.15 var(--serif); letter-spacing: -.03em; }
+.rollout-intro { margin-bottom: 26px; font-size: .9375rem; color: var(--muted); }
+.rollout-intro strong { font-weight: 600; color: var(--ink); }
+.rollout-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.rollout-card { min-width: 0; background: #fff; border: 1px solid #dce2df; border-radius: 12px; overflow: hidden; }
+.rollout-player { aspect-ratio: 16 / 9; background: #111; }
+.rollout-player video,.rollout-player>img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rollout-video:focus-visible { outline: 3px solid #d78c60; outline-offset: -3px; }
+.rollout-caption { padding: 18px 20px 22px; border-top: 3px solid #af5638; }
+.rollout-control .rollout-caption { border-color: #347e77; }
+.rollout-planning .rollout-caption { border-color: #74658c; }
+.rollout-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .75rem; line-height: 1.5; }
+.rollout-speed { flex-shrink: 0; color: #8c4026; font-weight: 600; }
+.rollout-card h4 { font: 600 1rem/1.4 var(--font); letter-spacing: -.02em; margin-top: 10px; }
+.rollout-error { font-size: .875rem; margin-top: 12px; color: var(--muted); }
+.rollout-error[hidden] { display: none; }
+.rollout-error a,.media-note a,.geometry-copy .small-note a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 850px) { .rollout-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; } }
+@media (max-width: 560px) { .rollout-grid { grid-template-columns: 1fr; }.task-demonstrations { margin-top: 42px; padding-top: 36px; }.rollout-caption { padding: 16px 18px 20px; } }

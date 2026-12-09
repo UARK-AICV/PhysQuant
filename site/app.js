@@ -144,3 +144,22 @@ if ('IntersectionObserver' in window) {
     if (section) sectionObserver.observe(section);
   });
 }
+
+// Keep the nine-video gallery quiet until requested and play one clip at a time.
+const rolloutVideos = [...document.querySelectorAll('.rollout-video')];
+rolloutVideos.forEach(video => {
+  video.addEventListener('play', () => {
+    rolloutVideos.forEach(other => { if (other !== video && !other.paused) other.pause(); });
+  });
+  const showVideoError = () => {
+    const card = video.closest('.rollout-card');
+    if (!video.isConnected) return;
+    const still = document.createElement('img');
+    still.src = video.getAttribute('poster');
+    still.alt = `${card.querySelector('h4').textContent} — video preview`;
+    video.replaceWith(still);
+    card.querySelector('.rollout-error').hidden = false;
+  };
+  video.addEventListener('error', showVideoError, { once: true });
+  video.querySelector('source').addEventListener('error', showVideoError, { once: true });
+});

@@ -13,3 +13,6 @@
 .DS_Store
 node_modules/
 __pycache__/
+
+# Original 4K task recordings; accelerated website copies live in assets/videos/.
+/site/assets/0[1-9]_*.mp4

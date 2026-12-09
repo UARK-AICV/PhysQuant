@@ -4,7 +4,7 @@ Project website for **PhysQuant: A Study of Quantitative Physical Understanding,
 
 **Authors:** Phu Loc Nguyen, Hao Vo, Cuong Ngo, Duy Minh Ho Nguyen, Anh Nguyen, Khoa Vo, and Ngan Le.
 
-The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, visible data collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, a dedicated data-diversity experiment, key findings, and a copyable project citation.
+The website is a dependency-free HTML/CSS/JavaScript site in `site/`. It includes the research overview, a nine-family task explorer with three observation views, a 3×3 task-video gallery, visible data collection pipeline, an eleven-policy benchmark table, custom grounding-ablation charts, a dedicated data-diversity experiment, key findings, and a copyable project citation.
 
 ## Preview locally
 
@@ -46,10 +46,10 @@ git status --short --untracked-files=all
 ## Content maintenance
 
 - `site/index.html`: author order, affiliations, research summary, reported results, and project citation.
-- `site/app.js`: task descriptions, observation selection, and optional video players.
+- `site/app.js`: task descriptions, observation selection, optional feature videos, and gallery playback/error handling.
 - `site/media.js`: rollout and 3D-geometry video source configuration.
 - `site/styles.css`: responsive layout and styling.
-- `site/assets/`: optimized website images derived from the supplied manuscript.
+- `site/assets/`: optimized manuscript images, institution logos, and accelerated task videos with poster frames.
 
 All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The eleven-policy comparison uses 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
@@ -100,9 +100,35 @@ The main table remains task-family rows and model columns. Figures, datasets, an
 
 Responsive layouts cover wide desktops, tablets, and phones. The navigation scrolls horizontally on small screens; chart panels stack, and the benchmark table keeps its labeled horizontal scrolling region. Hover effects respect reduced-motion preferences. No loader, artificial progress animation, or invented video playback is added.
 
-### Videos to supply next
+### Task demonstration videos
 
-The current page uses labeled stills. `site/media.js` defines five video-ready slots. Set a slot's `src` to a relative MP4/WebM path or a direct hosted video URL to activate its native player. Regular YouTube or Google Drive share pages are not direct video URLs. Keep `src` empty until the real file is available. Videos have playback controls and do not autoplay; a failed video restores its still image.
+`#task-demonstrations`, immediately below the task-family explorer, displays nine supplied clips in a **3×3 desktop grid**, ordered as Spatial Understanding, Spatial Control, and Long-Horizon Planning. It switches to two columns on tablets and one on small phones. Each clip includes robot motion, point clouds, and scene graphs; fullscreen makes the annotations easier to inspect.
+
+The three Spatial Understanding clips are encoded at **2× speed**; the other six are encoded at **3× speed**. These speed changes are baked into the files, so browser playback stays at its normal 1× setting. The exports retain **3840×2160**, use H.264/yuv420p at 30 fps, and have MP4 fast-start metadata. The silent source videos contain no audio tracks. Posters are taken from the actual converted clips.
+
+| Task | Encoded speed | Duration |
+| --- | --- | --- |
+| Object Understanding | 2× | 5.10 s |
+| Relational Understanding | 2× | 5.37 s |
+| Quantitative Constraint Grounding | 2× | 5.27 s |
+| Spatial Transformation | 3× | 10.43 s |
+| Target Placement | 3× | 8.20 s |
+| Constrained Motion | 3× | 10.70 s |
+| Sequencing and Allocation Planning | 3× | 34.17 s |
+| Constructive Planning | 3× | 16.60 s |
+| Feedback-Driven Planning | 3× | 17.00 s |
+
+Original recordings in `site/assets/01_*.mp4` through `09_*.mp4` are preserved locally and ignored by Git. The deployable accelerated copies are in `site/assets/videos/tasks/`; actual-frame JPEG posters are in `site/assets/videos/posters/`. Commit these two directories along with the HTML/CSS/JS changes. The gallery uses native controls, loads video data only when requested, and pauses other gallery players when a new clip starts. Failed videos retain a preview and a direct-file link. The clips are labeled as task demonstrations without assigning an unprovided policy identity or evaluation score.
+
+To regenerate a clip, use the appropriate factor in `setpts` (2 or 3), keeping the original source separate from the output:
+
+```sh
+ffmpeg -i INPUT.mp4 -map 0:v:0 -vf 'setpts=(PTS-STARTPTS)/2,fps=30' -an -c:v libx264 -preset fast -crf 22 -pix_fmt yuv420p -movflags +faststart OUTPUT-2x.mp4
+```
+
+### Optional feature videos
+
+The nine task videos are separate from the five optional feature slots in `site/media.js`. Those feature areas currently retain their labeled illustrations. Set a slot's `src` to a relative MP4/WebM path or a direct hosted video URL to activate its native player, and update the poster/instruction to match. Regular YouTube or Google Drive share pages are not direct video URLs. Keep `src` empty until a matching clip is available. Videos have playback controls and do not autoplay; a failed video restores its still image.
 
 | Slot | Most useful footage | Suggested length |
 | --- | --- | --- |
@@ -132,4 +158,4 @@ understanding: {
 }
 ```
 
-Validation covers HTML, CSS syntax, all twelve task/view combinations, the citation copy path and fallback, chart scales, benchmark values, and local assets. Visual browser review could not run: the browser connector was unavailable, and native Chrome access timed out. Desktop and mobile rendering still need that final review.
+Validation covers HTML, CSS syntax, all twelve task/view combinations, citation copy, chart scales, benchmark values, local assets, all nine accelerated-video durations and full decodes, codec/resolution checks, fast-start metadata, gallery playback, and failed-video fallbacks. Visual browser review could not run: the browser connector was unavailable, and native Chrome access timed out. Desktop and mobile rendering still need that final review.
