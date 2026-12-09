@@ -556,8 +556,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } .task-card:hover,.button:hover { transform: none; } }
 
-/* Wide 3×3 desktop gallery with the exact instruction from each clip. */
-.task-section>.rollout-container { width: min(1560px,calc(100% - 64px)); }
+/* 3×3 desktop gallery with the exact instruction from each clip. */
 .task-demonstrations { margin-top: 64px; padding-top: 48px; border-top: 1px solid #d5ded8; scroll-margin-top: 24px; }
 .task-demonstrations .section-heading { margin-bottom: 30px; }
 .task-demonstrations h3 { font: 500 clamp(1.8rem,3vw,2.6rem)/1.15 var(--serif); letter-spacing: -.03em; }
@@ -577,4 +576,4 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,
 .rollout-error[hidden] { display: none; }
 .rollout-error a,.media-note a,.geometry-copy .small-note a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1000px) { .rollout-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; } }
-@media (max-width: 560px) { .task-section>.rollout-container { width: calc(100% - 40px); }.rollout-grid { grid-template-columns: 1fr; }.task-demonstrations { margin-top: 42px; padding-top: 36px; }.rollout-caption { padding: 16px 18px 20px; } }
+@media (max-width: 560px) { .rollout-grid { grid-template-columns: 1fr; }.task-demonstrations { margin-top: 42px; padding-top: 36px; }.rollout-caption { padding: 16px 18px 20px; } }
