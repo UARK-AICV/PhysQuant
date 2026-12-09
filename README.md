@@ -53,7 +53,7 @@ git status --short --untracked-files=all
 
 All scientific numbers and task descriptions come from the supplied manuscript. The user-provided author list overrides the manuscript's template author placeholders. The eleven-policy comparison uses 50 held-out evaluation episodes per task; the separate direct-policy LLM result uses 10 rollouts per task. Example instructions in the task explorer describe a family and are not exact annotations for the displayed frame.
 
-No conference acceptance, publication date, or release availability is asserted. Public paper and dataset links were not present in the supplied content, so their availability is stated explicitly. Update these and the project citation when release details are known.
+The header provides Code and Data buttons. The dataset links to the owner-provided [PhysQuant Hugging Face dataset](https://huggingface.co/datasets/phulocnguyen/PhysQuant). The paper link remains forthcoming; no conference acceptance or publication date is asserted. Update the paper link and project citation when those details are known.
 
 ## Author affiliations and institution logos
 
