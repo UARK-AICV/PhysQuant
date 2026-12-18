@@ -82,7 +82,7 @@ sup { color: var(--accent); margin-left: 2px; }
 #reading-progress { position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; pointer-events: none; }
 .sidebar { display: none; }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; font: 700 1.375rem/1.2 var(--serif); color: var(--ink); letter-spacing: -.01em; white-space: nowrap; }
-.wordmark em,.footer .wordmark>span { color: var(--accent); font-style: normal; }
+.wordmark em { color: var(--accent); font-style: normal; }
 .brand-mark { width: 28px; height: 28px; flex: none; }
 .brand-mark rect { fill: var(--accent); stroke: none; }
 .brand-mark path { stroke: #fff; stroke-width: 1.7; }
@@ -321,12 +321,11 @@ pre { overflow: auto; margin: 24px 0 0; font-size: .75rem; line-height: 1.85; co
 .model-chart h4,.diversity-model h4 { font-family: var(--font); }
 .bar-track { height: 10px; }
 .citation-section .citation-panel { min-width: 0; padding: 24px; background: #f5f0e8; }
-.citation-panel pre { font-family: var(--mono); font-size: .8125rem; }
+.citation-panel pre { margin-top: 20px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); font-size: .8125rem; line-height: 1.7; }
+.citation-panel code { font: inherit; }
 .citation-heading button { padding: 8px 12px; border-radius: 999px; }
 .footer { margin-top: 64px; }
 .footer p { font-size: .8125rem; }
-.design-credit { display: block; margin-top: 4px; }
-.design-credit a { text-decoration: underline; }
 .task-demonstrations h3 { font-size: 1.75rem; letter-spacing: -.01em; }
 .rollout-caption { padding: 20px; }
 .rollout-instruction { font-size: .9375rem; }
