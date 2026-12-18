@@ -127,22 +127,37 @@ if (demoNote && ['understanding', 'control', 'planning'].every(slot => window.PH
   demoNote.hidden = true;
 }
 
-// Follow the reader's current section in the section navigation.
-if ('IntersectionObserver' in window) {
-  const links = [...document.querySelectorAll('.nav-links a')];
-  const sectionObserver = new window.IntersectionObserver(entries => {
-    const visible = entries.filter(entry => entry.isIntersecting);
-    if (!visible.length) return;
-    const id = visible[visible.length - 1].target.id;
+// Keep both navigation layouts and the reading indicator in sync with the page.
+if (typeof window.requestAnimationFrame === 'function') {
+  const links = [...document.querySelectorAll('.toc a, .nav-links a')];
+  const sections = [...new Set(links.map(link => document.querySelector(link.getAttribute('href'))))].filter(Boolean);
+  const progress = document.querySelector('#reading-progress');
+  let scheduled = false;
+  const updateReadingPosition = () => {
+    const offset = window.matchMedia('(min-width: 1280px)').matches ? 64 : 140;
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= offset) current = section;
+    });
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    if (distance > 0 && window.scrollY >= distance - 2) current = sections[sections.length - 1];
     links.forEach(link => {
-      if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'location');
+      if (link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
-  }, { rootMargin: '-10% 0px -65% 0px', threshold: 0 });
-  links.forEach(link => {
-    const section = document.querySelector(link.getAttribute('href'));
-    if (section) sectionObserver.observe(section);
-  });
+    progress.style.transform = `scaleX(${distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0})`;
+    scheduled = false;
+  };
+  const scheduleUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateReadingPosition);
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('load', scheduleUpdate);
+  if ('ResizeObserver' in window) new window.ResizeObserver(scheduleUpdate).observe(document.body);
+  scheduleUpdate();
 }
 
 // Keep the nine-video gallery quiet until requested and play one clip at a time.
